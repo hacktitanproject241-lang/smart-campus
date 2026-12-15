@@ -20,4 +20,9 @@ ctx = AppContext(
 )
 ctx.load_available_modules()
 
-handler = make_handler(ctx)
+_BaseHandler = make_handler(ctx)
+
+
+class handler(_BaseHandler):
+    """Explicit BaseHTTPRequestHandler subclass for Vercel Python AST detection."""
+    pass
