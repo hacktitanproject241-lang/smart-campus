@@ -1,9 +1,8 @@
 __pycache__/
-*.py[cod]
-*.db
-*.db-wal
-*.db-shm
+*.pyc
+*.pyo
+campus.db
+campus.db-wal
+campus.db-shm
 storage/private/
 .env
-.vscode/
-.idea/
