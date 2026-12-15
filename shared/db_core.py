@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import sqlite3
+import tempfile
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from typing import Iterator
@@ -11,8 +12,9 @@ from typing import Iterator
 from shared.security import hash_password
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-DEFAULT_DB_PATH = os.path.join(ROOT_DIR, "campus.db")
-PRIVATE_STORAGE_DIR = os.path.join(ROOT_DIR, "storage", "private")
+IS_VERCEL = os.environ.get("VERCEL") == "1"
+DEFAULT_DB_PATH = os.path.join(tempfile.gettempdir(), "campus.db") if IS_VERCEL else os.path.join(ROOT_DIR, "campus.db")
+PRIVATE_STORAGE_DIR = os.path.join(tempfile.gettempdir(), "smart_campus_private") if IS_VERCEL else os.path.join(ROOT_DIR, "storage", "private")
 
 VALID_ROLES = (
     "student",
